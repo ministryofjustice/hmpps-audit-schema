@@ -1,0 +1,148 @@
+{
+  "type": "record",
+  "name": "AuditEvent",
+  "namespace": "uk.gov.justice.digital.hmpps.hmppsauditapi.listners",
+  "doc": "An HMPPS Audit event, maxLength and format are HMPPS rules that match the hmpps-audit-api database columns.",
+  "fields": [
+    {
+      "name": "id",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Set by hmpps-audit-api when it stores the event.",
+      "errorMessages": {
+        "type": "Must be a string"
+      }
+    },
+    {
+      "name": "what",
+      "type": "string",
+      "maxLength": 200,
+      "pattern": "^[A-Z][A-Z0-9]*(_[A-Z0-9]+)*$",
+      "doc": "What happened, in upper case words separated by underscores, for example VIEW_PRISONERS or PAGE_VIEW_PAGE_1",
+      "errorMessages": {
+        "required": "Must be provided, for example VIEW_PRISONER",
+        "type": "Must be a string, for example VIEW_PRISONER",
+        "maxLength": "Must be 200 characters or fewer",
+        "pattern": "Must be upper case words separated by underscores, for example VIEW_PRISONER"
+      }
+    },
+    {
+      "name": "when",
+      "type": "string",
+      "format": "date-time",
+      "doc": "When it happened, as an ISO 8601 timestamp, for example 2021-04-01T15:15:30Z.",
+      "errorMessages": {
+        "required": "Must be provided, for example 2021-04-01T15:15:30Z",
+        "type": "Must be a string, for example 2021-04-01T15:15:30Z"
+      }
+    },
+    {
+      "name": "operationId",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "maxLength": 80,
+      "doc": "The App Insights operation id, usually 32 hexadecimal characters. Some services send a UUID instead. The format is not enforced yet, until services send it consistently.",
+      "errorMessages": {
+        "type": "Must be a string",
+        "maxLength": "Must be 80 characters or fewer"
+      }
+    },
+    {
+      "name": "subjectId",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "maxLength": 200,
+      "doc": "The id of the person or thing the event is about.",
+      "errorMessages": {
+        "type": "Must be a string",
+        "maxLength": "Must be 200 characters or fewer"
+      }
+    },
+    {
+      "name": "subjectType",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "maxLength": 200,
+      "allowedValues": [
+        "PRISONER_ID",
+        "CRN",
+        "SEARCH_TERM",
+        "USER_ID",
+        "NOT_APPLICABLE",
+        "NOMINAL_ID",
+        "REPORT_ID"
+      ],
+      "doc": "The type of subjectId, for example PRISONER_ID. hmpps-audit-api stores NOT_APPLICABLE when it is missing",
+      "errorMessages": {
+        "type": "Must be a string for example PRISONER_ID",
+        "maxLength": "Must be 200 characters or fewer"
+      }
+    },
+    {
+      "name": "correlationId",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "maxLength": 80,
+      "doc": "Links events that belong to the same request or journey. It should be a UUID, but services have not sent it consistently, so the format is not enforced yet.",
+      "errorMessages": {
+        "type": "Must be a string",
+        "maxLength": "Must be 80 characters or fewer"
+      }
+    },
+    {
+      "name": "who",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "maxLength": 80,
+      "doc": "Who did it, usually a username.",
+      "errorMessages": {
+        "type": "Must be a string for example a username",
+        "maxLength": "Must be 80 characters or fewer"
+      }
+    },
+    {
+      "name": "service",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "maxLength": 200,
+      "doc": "The service that sent the event.",
+      "errorMessages": {
+        "type": "Must be a string for example a username",
+        "maxLength": "Must be 200 characters or fewer"
+      }
+    },
+    {
+      "name": "details",
+      "type": [
+        "null",
+        "string"
+      ],
+      "default": null,
+      "doc": "Extra information, ideally as a JSON string. hmpps-audit-api wraps anything that is not JSON as {\"details\": \"...\"}.",
+      "errorMessages": {
+        "type": "Must be a string, ideally JSON"
+      }
+    }
+  ]
+}
