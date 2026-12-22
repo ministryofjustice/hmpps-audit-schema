@@ -1,0 +1,32 @@
+{
+  "name": "hmpps-audit-schema",
+  "version": "1.0.0",
+  "description": "The shared schema for HMPPS Audit events",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": "^24 || ^26"
+  },
+  "scripts": {
+    "lint": "eslint . --cache --max-warnings 0",
+    "lint-fix": "eslint . --cache --fix",
+    "typecheck": "tsc",
+    "test": "jest",
+    "setup": "npm ci"
+  },
+  "devDependencies": {
+    "@ministryofjustice/eslint-config-hmpps": "1.0.4",
+    "@tsconfig/node24": "24.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.19.4",
+    "avsc": "^5.7.9",
+    "jest": "30.5.2",
+    "jest-junit": "17.0.0",
+    "ts-jest": "29.4.15",
+    "typescript": "6.0.3"
+  },
+  "dependencies": {
+    "jest-html-reporter": "^4.4.3"
+  }
+}

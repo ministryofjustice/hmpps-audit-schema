@@ -1,0 +1,12 @@
+{
+  "id": "id-123",
+  "what": "VIEW_PRISONER",
+  "when": "2026-12-11T14:30:00Z",
+  "operationId": "3f2a9c1e-8b4d-4e6f-a1c2-7d9e0b5f4a36",
+  "subjectId": "A1234BC",
+  "subjectType": "PRISONER_ID",
+  "correlationId": "3f2a9c1e-8b4d-4e6f-a1c2-7d9e0b5f4a36",
+  "who": "jon.doe",
+  "service": "hmpps-manage-users-api",
+  "details": "{\"searchTerm\":\"smith\"}"
+}
